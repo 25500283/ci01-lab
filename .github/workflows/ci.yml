@@ -14,5 +14,5 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
       - name: build
         env:
-          NPM_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPM_TOKEN: ${{ github.token }}
         run: bash scripts/build.sh
