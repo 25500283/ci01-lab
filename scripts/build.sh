@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+echo "building..."
+echo "version=1.0.0"
