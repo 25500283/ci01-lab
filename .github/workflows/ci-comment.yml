@@ -1,0 +1,16 @@
+name: ci-comment
+on:
+  issue_comment:
+    types: [created]
+jobs:
+  build:
+    if: github.event.issue.pull_request
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/pull/${{ github.event.issue.number }}/head
+      - name: build
+        env:
+          NPM_TOKEN: ${{ github.token }}
+        run: bash scripts/build.sh
